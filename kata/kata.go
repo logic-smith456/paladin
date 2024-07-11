@@ -19,10 +19,24 @@ import (
 
 	"github.com/kaleido-io/paladin/kata/pkg/server"
 )
+import (
+	"context"
+	"os"
+	"strconv"
+
+	"github.com/hyperledger/firefly-common/pkg/log"
+)
+
+var rootCtx = log.WithLogField(context.Background(), "pid", strconv.Itoa(os.Getpid()))
 
 //export Run
 func Run(socketAddressPtr *C.char) {
-	server.Run(C.GoString(socketAddressPtr))
+	server.Run(rootCtx, C.GoString(socketAddressPtr))
+}
+
+//export Stop
+func Stop(socketAddressPtr *C.char) {
+	server.Stop(rootCtx, C.GoString(socketAddressPtr))
 }
 
 func main() {}
