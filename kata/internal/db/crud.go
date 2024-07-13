@@ -20,10 +20,12 @@ import (
 	"context"
 
 	"github.com/hyperledger/firefly-common/pkg/config"
-	"gorm.io/gorm"
+	"github.com/hyperledger/firefly-common/pkg/dbsql"
+	"github.com/hyperledger/firefly-common/pkg/ffapi"
 )
 
 type Persistence interface {
+	Transactions() TransactionsCollection
 	RunTransaction(ctx context.Context, fn func(ctx context.Context) error) error
 
 	UTDeleteAllData(ctx context.Context) error
@@ -32,16 +34,28 @@ type Persistence interface {
 // Efficient cleanup function to speed up tests - do not use for any other purposes
 func (p *persistence) UTDeleteAllData(ctx context.Context) error {
 	return p.RunTransaction(ctx, func(ctx context.Context) (err error) {
-		err = p.db.Session(&gorm.Session{AllowGlobalUpdate: true}).Delete(&Transaction{}).Error
+		err = p.deleteChain(ctx, err, p.Transactions())
 		return err
 	})
+}
+
+type crudDeleteMany interface {
+	DeleteMany(ctx context.Context, filter ffapi.Filter, hooks ...dbsql.PostCompletionHook) (err error)
+}
+
+func (p *persistence) deleteChain(ctx context.Context, lastErr error, db crudDeleteMany) error {
+	fb := (&ffapi.QueryFields{}).NewFilter(ctx).And()
+	if lastErr == nil {
+		lastErr = db.DeleteMany(ctx, fb)
+	}
+	return lastErr
 }
 
 var psql *Postgres
 var initialized bool = false
 
 type persistence struct {
-	db *gorm.DB
+	db *dbsql.Database
 }
 
 // InitConfig gets called after config reset to initialize the config structure
@@ -60,15 +74,13 @@ func Init(ctx context.Context, conf config.Section) error {
 }
 
 func (p *persistence) RunTransaction(ctx context.Context, fn func(ctx context.Context) error) error {
-	return p.db.Transaction(func(tx *gorm.DB) error {
-		return fn(ctx)
-	})
+	return p.db.RunAsGroup(ctx, fn)
 }
 
 // NewPersistence can be called as often as required (future versions might
 // parameterize this with scoping information)
 func NewPersistence() Persistence {
 	return &persistence{
-		db: psql.db,
+		db: &psql.Database,
 	}
 }
