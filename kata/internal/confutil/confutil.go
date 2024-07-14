@@ -52,3 +52,7 @@ func Duration(sVal *string, def time.Duration) time.Duration {
 	}
 	return *dVal
 }
+
+func P[T any](v T) *T {
+	return &v
+}
