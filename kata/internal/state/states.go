@@ -17,5 +17,5 @@
 package state
 
 type State struct {
-	Hash HashID `gorm:"primaryKey;embedded;embeddedPrefix:hash_"`
+	Hash HashID `gorm:"primaryKey;embedded;embeddedPrefix:hash_;"`
 }
