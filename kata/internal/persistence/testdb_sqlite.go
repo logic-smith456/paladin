@@ -27,15 +27,17 @@ import (
 
 // Used for unit tests throughout the project that want to test against a real DB
 // This version return an in-memory DB
-func NewUnitTestPersistence(ctx context.Context) (Persistence, error) {
-	return newSQLiteProvider(ctx, &Config{
+func NewUnitTestPersistence(ctx context.Context) (Persistence, func(), error) {
+	p, err := newSQLiteProvider(ctx, &Config{
 		Type: "sqlite",
 		SQLite: SQLiteConfig{
 			SQLDBConfig: SQLDBConfig{
 				URI:           ":memory:",
 				AutoMigrate:   confutil.P(true),
 				MigrationsDir: "../../db/migrations/sqlite",
+				DebugQueries:  true,
 			},
 		},
 	})
+	return p, func() { p.Close() }, err
 }
