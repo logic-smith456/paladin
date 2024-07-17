@@ -47,6 +47,11 @@ func (sf Int64Field) SQLValue(ctx context.Context, jsonValue json.RawMessage) (d
 		return nil, i18n.NewError(ctx, msgs.MsgFiltersValueInvalidForInt64, v)
 	case float64:
 		return (int64)(v), nil
+	case bool:
+		if v {
+			return (int64)(1), nil
+		}
+		return (int64)(0), nil
 	default:
 		return nil, i18n.NewError(ctx, msgs.MsgFiltersValueInvalidForInt64, string(jsonValue))
 	}
