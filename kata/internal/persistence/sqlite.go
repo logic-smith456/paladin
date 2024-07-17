@@ -22,19 +22,22 @@ import (
 
 	migratedb "github.com/golang-migrate/migrate/v4/database"
 	migratesqlite3 "github.com/golang-migrate/migrate/v4/database/sqlite3"
+	"github.com/kaleido-io/paladin/kata/internal/confutil"
 	gormSQLite "gorm.io/driver/sqlite"
 	"gorm.io/gorm"
 )
 
 type sqliteProvider struct{}
 
-func newSQLiteProvider(ctx context.Context, conf *Config) (p *provider, err error) {
-	return newSQLProvider(ctx, &sqliteProvider{}, &conf.SQLite.SQLDBConfig, &SQLDBConfigDefaults{
-		MaxOpenConns:    1,
-		MaxIdleConns:    1,
-		ConnMaxIdleTime: 0,
-		ConnMaxLifetime: 0,
-	})
+var SQLiteDefaults = &SQLDBConfig{
+	MaxOpenConns:    confutil.P(1),
+	MaxIdleConns:    confutil.P(1),
+	ConnMaxIdleTime: confutil.P("0"),
+	ConnMaxLifetime: confutil.P("0"),
+}
+
+func newSQLiteProvider(ctx context.Context, conf *Config) (p Persistence, err error) {
+	return NewSQLProvider(ctx, &sqliteProvider{}, &conf.SQLite.SQLDBConfig, SQLiteDefaults)
 }
 
 func (p *sqliteProvider) DBName() string {
