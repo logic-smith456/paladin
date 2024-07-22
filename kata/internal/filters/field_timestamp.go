@@ -33,5 +33,5 @@ func (sf TimestampField) SQLColumn() string {
 func (sf TimestampField) SQLValue(ctx context.Context, jsonValue types.RawJSON) (driver.Value, error) {
 	var timestamp types.Timestamp
 	err := json.Unmarshal(jsonValue, &timestamp)
-	return timestamp, err
+	return int64(timestamp), err
 }
