@@ -23,9 +23,13 @@ import (
 )
 
 type TestBedConfig struct {
-	CommsBus   commsbus.Config    `yaml:"bus"`
-	DB         persistence.Config `yaml:"db"`
-	RPC        rpcserver.Config   `yaml:"rpc"`
-	StateStore statestore.Config  `yaml:"statestore"`
-	TempDir    *string            `yaml:"tempDir"`
+	CommsBus     commsbus.Config    `yaml:"bus"`
+	DB           persistence.Config `yaml:"db"`
+	RPC          rpcserver.Config   `yaml:"rpc"`
+	StateStore   statestore.Config  `yaml:"statestore"`
+	TempDir      *string            `yaml:"tempDir"`
+	Destinations struct {
+		ToDomain   *string `yaml:"toDomain"`
+		FromDomain *string `yaml:"fromDomain"`
+	} `yaml:"destinations"`
 }
