@@ -18,11 +18,13 @@ package main
 import (
 	"github.com/kaleido-io/paladin/kata/internal/commsbus"
 	"github.com/kaleido-io/paladin/kata/internal/persistence"
+	"github.com/kaleido-io/paladin/kata/internal/rpcserver"
 	"github.com/kaleido-io/paladin/kata/internal/statestore"
 )
 
 type TestBedConfig struct {
 	CommsBus   commsbus.Config    `yaml:"bus"`
 	DB         persistence.Config `yaml:"db"`
+	RPC        rpcserver.Config   `yaml:"rpc"`
 	StateStore statestore.Config  `yaml:"statestore"`
 }
