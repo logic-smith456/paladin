@@ -7,16 +7,13 @@ db:
     debugQueries: true
 rpcServer:
   http:
-    port: 49603
+    port: 0
   ws:
     disabled: true
 blockchain:
   ws:
     url: ws://localhost:8546
     initialConnectAttempts: 25
-bus:
-  grpc:
-    socketAddress: /tmp/testbed.paladin.1542386773.sock
 signer:
   keyDerivation:
     type: "bip32"
