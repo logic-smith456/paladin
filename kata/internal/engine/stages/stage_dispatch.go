@@ -40,11 +40,11 @@ func (ds *DispatchStage) Name() string {
 }
 
 func (ds *DispatchStage) GetIncompletePreReqTxIDs(ctx context.Context, tsg transactionstore.TxStateGetters, sfs types.StageFoundationService) *types.TxProcessPreReq {
-	txsToCheck := tsg.GetPreReqTransactions(ctx)
 	if tsg.GetDispatchAddress(ctx) == "" {
 		// no dispatch address selected yet, continue to assign one
 		return nil
 	}
+	txsToCheck := tsg.GetPreReqTransactions(ctx)
 	preReqsPending := sfs.DependencyChecker().PreReqsMatchCondition(ctx, txsToCheck, func(preReqTx transactionstore.TxStateGetters) (preReqComplete bool) {
 		if preReqTx.GetDispatchAddress(ctx) != tsg.GetDispatchAddress(ctx) { // the pre-req tx is managed by a different address - no matter which node
 			if preReqTx.GetConfirmedTxHash(ctx) != "" {
