@@ -28,7 +28,7 @@ import (
 // Runs until an error occurs, or interrupted via a signal, or calling of the Stop() function
 //
 //export Run
-func Run(socketAddressPtr, loaderUUIDPtr, configFilePtr, engineNamePtr *C.char) (rc int) {
+func Run(grpcTargetPtr, loaderUUIDPtr, configFilePtr, engineNamePtr *C.char) (rc int) {
 	defer func() {
 		panicked := recover()
 		if panicked != nil {
@@ -39,7 +39,7 @@ func Run(socketAddressPtr, loaderUUIDPtr, configFilePtr, engineNamePtr *C.char) 
 		}
 	}()
 	kRC := kata.Run(
-		C.GoString(socketAddressPtr),
+		C.GoString(grpcTargetPtr),
 		C.GoString(loaderUUIDPtr),
 		C.GoString(configFilePtr),
 		C.GoString(engineNamePtr),
