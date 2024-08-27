@@ -27,7 +27,6 @@ public class KataJNA {
     }
 
     public static PaladinGo Load() {
-        System.setProperty("jna.debug_load", "true");
         return Native.load("kata", PaladinGo.class);
     }
 
