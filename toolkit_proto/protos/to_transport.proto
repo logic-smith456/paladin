@@ -19,11 +19,10 @@ package github.com.kaleido_io.paladin.toolkit;
 
 message ConfigureTransportRequest {
   string name = 1; // The name
-  string config_yaml = 2; // The block of YAML supplied in the configuration for the domain by the Paladin administrator
+  string config_json= 2; // The block of config supplied in the configuration for the domain by the Paladin administrator (converted from YAML to JSON for transport)
 }
 
 message ConfigureTransportResponse {
-    TransportConfig transport_config = 1;
 }
 
 message SendMessageRequest {
@@ -33,12 +32,3 @@ message SendMessageRequest {
 
 message SendMessageResponse {
 }
-
-message InitTransportRequest {
-    string transport_uuid = 1; // A runtime instance UUID of this transport, that it must supply on all requests
-}
-
-message InitTransportResponse {
-}
-
-message TransportConfig {}
