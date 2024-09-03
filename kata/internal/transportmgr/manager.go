@@ -39,14 +39,14 @@ type transportManager struct {
 	transportsByID   map[uuid.UUID]*transport
 	transportsByName map[string]*transport
 
-	recvMessages chan components.TransportMessage
+	recvMessages chan *components.TransportMessage
 }
 
 func NewTransportManager(bgCtx context.Context, conf *TransportManagerConfig) components.TransportManager {
 	return &transportManager{
 		bgCtx:            bgCtx,
 		conf:             conf,
-		recvMessages:     make(chan components.TransportMessage, 1),
+		recvMessages:     make(chan *components.TransportMessage, 1),
 		transportsByID:   make(map[uuid.UUID]*transport),
 		transportsByName: make(map[string]*transport),
 	}
@@ -130,7 +130,7 @@ func (tm *transportManager) getTransportByName(ctx context.Context, name string)
 }
 
 // Internal callback method from the transports to the manager
-func (tm *transportManager) receiveExternalMessage(msg components.TransportMessage) {
+func (tm *transportManager) receiveExternalMessage(msg *components.TransportMessage) {
 	tm.recvMessages <- msg
 }
 
@@ -153,7 +153,11 @@ func (tm *transportManager) Send(ctx context.Context, msgInput *components.Trans
 		return i18n.NewError(ctx, msgs.MsgTransportInvalidMessage)
 	}
 
-	err = transport.Send(ctx, message)
+	panic("TODO")
+
+	err = transport.Send(ctx, &components.TransportMessage{
+		// TODO
+	})
 	if err != nil {
 		return err
 	}
@@ -194,7 +198,7 @@ func (tm *transportManager) GetTransportDetails(ctx context.Context, req *protot
 }
 
 // Send implements TransportManager
-func (tm *transportManager) RegisterReceiver(onMessage func(ctx context.Context, message components.TransportMessage) error) error {
+func (tm *transportManager) RegisterReceiver(onMessage func(ctx context.Context, message *components.TransportMessage) error) error {
 	go func() {
 		for {
 			select {

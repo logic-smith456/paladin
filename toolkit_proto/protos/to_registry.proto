@@ -23,11 +23,3 @@ message ConfigureRegistryRequest {
   }
 
 message ConfigureRegistryResponse {}
-
-message ResolveTransportDetailsRequest {
-    string node = 1;
-}
-
-message ResolveTransportDetailsResponse {
-    string transport_details = 2;
-}

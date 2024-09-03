@@ -17,6 +17,7 @@ package transportmgr
 
 import (
 	"context"
+	"encoding/json"
 	"sync/atomic"
 
 	"github.com/google/uuid"
@@ -68,17 +69,11 @@ func (t *transport) init() {
 	// (which the plugin manager will do if the transport disconnects)
 	err := t.initRetry.Do(t.ctx, func(attempt int) (bool, error) {
 		// Send the configuration to the transport for processing
-		confYAML, _ := yaml.Marshal(&t.conf.Config)
+		confJSON, _ := json.Marshal(&t.conf.Config)
 		_, err := t.api.ConfigureTransport(t.ctx, &prototk.ConfigureTransportRequest{
 			Name:       t.name,
-			ConfigYaml: string(confYAML),
+			ConfigJson: string(confJSON),
 		})
-		if err != nil {
-			return true, err
-		}
-
-		// Complete the initialization
-		_, err = t.api.InitTransport(t.ctx, &prototk.InitTransportRequest{})
 		return true, err
 	})
 	if err != nil {
@@ -127,8 +122,12 @@ func (t *transport) Receive(ctx context.Context, req *prototk.ReceiveMessageRequ
 		return nil, err
 	}
 
-	t.tm.receiveExternalMessage(*transportMessage)
+	t.tm.receiveExternalMessage(transportMessage)
 	return &prototk.ReceiveMessageResponse{}, nil
+}
+
+func (t *transport) GetTransportDetails(ctx context.Context, req *prototk.GetTransportDetailsRequest) (*prototk.GetTransportDetailsResponse, error) {
+	panic("todo")
 }
 
 func (t *transport) close() {
