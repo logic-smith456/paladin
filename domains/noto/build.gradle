@@ -34,6 +34,12 @@ configurations {
         canBeConsumed = false
         canBeResolved = true
     }
+
+    // Consumable configurations
+    goSource {
+        canBeConsumed = true
+        canBeResolved = false
+    }
 }
 
 dependencies {
@@ -85,4 +91,8 @@ task build {
 task clean(type: Delete) {
     delete 'coverage'
     delete 'internal/noto/abis'
+}
+
+dependencies {
+    goSource files(goFiles, copySolidity)
 }
