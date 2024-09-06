@@ -37,9 +37,9 @@ import (
 )
 
 var (
-	controllerName  = "controller"
-	recipient1Name  = "recipient1"
-	domainContracts *zetoDomainContracts
+	controllerName    = "controller"
+	recipient1Name    = "recipient1"
+	deployedContracts *zetoDomainContracts
 )
 
 //go:embed zeto.config.yaml
@@ -104,10 +104,10 @@ func TestZeto_DeployZetoContracts(t *testing.T) {
 	err = yaml.Unmarshal(testZetoConfigYaml, &config)
 	assert.NoError(t, err)
 
-	domainContracts, err = deployDomainContracts(ctx, rpc, controllerName, &config)
+	deployedContracts, err = deployDomainContracts(ctx, rpc, controllerName, &config)
 	assert.NoError(t, err)
 
-	err = configureFactoryContract(ctx, ec, bi, controllerName, domainContracts)
+	err = configureFactoryContract(ctx, ec, bi, controllerName, deployedContracts)
 	assert.NoError(t, err)
 }
 
@@ -120,8 +120,8 @@ func testZetoFungible(t *testing.T, tokenName string) {
 	domainName := "zeto_" + tktypes.RandHex(8)
 	log.L(ctx).Infof("Domain name = %s", domainName)
 	done, zeto, rpc := newTestDomain(t, domainName, tokenName, &types.Config{
-		FactoryAddress: domainContracts.factoryAddress.String(),
-	}, domainContracts)
+		FactoryAddress: deployedContracts.factoryAddress.String(),
+	}, deployedContracts)
 	defer done()
 
 	log.L(ctx).Infof("Deploying an instance of the %s token", tokenName)
