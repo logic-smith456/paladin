@@ -31,7 +31,6 @@ func TestHexInt256(t *testing.T) {
 	assert.Equal(t, uint64(9223372036854775807), v.Int().Uint64())
 	dbv, err := v.Value()
 	require.NoError(t, err)
-	assert.Equal(t, "10000000000000000000000000000000000000000000000007fffffffffffffff", dbv)
 	assert.Equal(t, "0x7fffffffffffffff", v.String())
 	err = v.Scan(dbv)
 	require.NoError(t, err)

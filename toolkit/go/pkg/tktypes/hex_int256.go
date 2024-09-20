@@ -117,11 +117,11 @@ func (hi *HexInt256) Scan(src interface{}) error {
 	case string:
 		if len(v) != 65 {
 			// This type was not used to serialize to the database
-			return i18n.NewError(context.Background(), tkmsgs.MsgTypesInvalidDBUint256, v)
+			return i18n.NewError(context.Background(), tkmsgs.MsgTypesInvalidDBInt256, v)
 		}
 		b, err := hex.DecodeString(v[1:])
 		if err != nil {
-			return i18n.WrapError(context.Background(), err, tkmsgs.MsgTypesInvalidDBUint256, v)
+			return i18n.WrapError(context.Background(), err, tkmsgs.MsgTypesInvalidDBInt256, v)
 		}
 		bi := abi.ParseInt256TwosComplementBytes(b)
 		*hi = HexInt256(*bi)
