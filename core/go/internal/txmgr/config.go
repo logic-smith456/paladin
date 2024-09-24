@@ -21,13 +21,7 @@ import (
 )
 
 type Config struct {
-	TransactionActivity TransactionActivityConfig `yaml:"transactionActivity"`
-	ABI                 ABIConfig                 `yaml:"abi"`
-}
-
-type TransactionActivityConfig struct {
-	Cache                 cache.Config `yaml:"cache"`
-	RecordsPerTransaction *int         `yaml:"recordsPerTransaction"`
+	ABI ABIConfig `yaml:"abi"`
 }
 
 type ABIConfig struct {
@@ -35,12 +29,6 @@ type ABIConfig struct {
 }
 
 var DefaultConfig = &Config{
-	TransactionActivity: TransactionActivityConfig{
-		Cache: cache.Config{
-			Capacity: confutil.P(1000),
-		},
-		RecordsPerTransaction: confutil.P(10),
-	},
 	ABI: ABIConfig{
 		Cache: cache.Config{
 			Capacity: confutil.P(100),
