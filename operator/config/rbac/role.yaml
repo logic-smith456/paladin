@@ -7,7 +7,8 @@ rules:
 - apiGroups:
   - core.paladin.io
   resources:
-  - nodes
+  - besus
+  - paladins
   - smartcontracts
   verbs:
   - create
@@ -20,14 +21,16 @@ rules:
 - apiGroups:
   - core.paladin.io
   resources:
-  - nodes/finalizers
+  - besus/finalizers
+  - paladins/finalizers
   - smartcontracts/finalizers
   verbs:
   - update
 - apiGroups:
   - core.paladin.io
   resources:
-  - nodes/status
+  - besus/status
+  - paladins/status
   - smartcontracts/status
   verbs:
   - get
