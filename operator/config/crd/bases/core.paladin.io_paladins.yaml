@@ -67,9 +67,8 @@ spec:
                     - embeddedSQLite
                     type: string
                   passwordSecret:
-                    description: |-
-                      If set the URI in the config will be updated with the password in this secret.
-                      For sidecarPostgres a default password will be generated and stored for you, and this setting only modifies the secret name
+                    description: If set then {{.username}} and {{.password}} variables
+                      will be available in your DSN
                     type: string
                   pvcTemplate:
                     description: |-
