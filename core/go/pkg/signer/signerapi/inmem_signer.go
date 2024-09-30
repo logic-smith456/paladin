@@ -17,10 +17,15 @@ package signerapi
 
 import (
 	"context"
-
-	"github.com/kaleido-io/paladin/core/pkg/proto"
 )
 
+type InMemorySignerFactory[C ExtensibleConfig] interface {
+	NewSigner(ctx context.Context, conf C) (InMemorySigner, error)
+}
+
 type InMemorySigner interface {
-	Sign(ctx context.Context, privateKey []byte, req *proto.SignRequest) (*proto.SignResponse, error)
+	// Perform signing using the specified algorithm, with the specified private key
+	Sign(ctx context.Context, algorithm, payloadType string, privateKey, payload []byte) ([]byte, error)
+	// Translate a signing key into a verifier of the requested type
+	GetVerifier(ctx context.Context, algorithm, verifierType string, privateKey []byte) (string, error)
 }
