@@ -16,7 +16,7 @@
 package signerapi
 
 import (
-	"github.com/kaleido-io/paladin/core/internal/cache"
+	"github.com/kaleido-io/paladin/toolkit/pkg/cache"
 	"github.com/kaleido-io/paladin/toolkit/pkg/confutil"
 )
 
