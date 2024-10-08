@@ -18,10 +18,13 @@ syntax = "proto3";
 package io.kaleido.paladin.toolkit;
 
 message UpsertTransportDetails {
-    string node = 1; // The node
-    string transport = 2; // The name of the transport (such as "grpc")
-    string transport_details = 3; // The transport details (opaque to registry)
-  }
+  repeated TransportDetails transport_details = 1;
+}
 
 message UpsertTransportDetailsResponse {}
 
+message TransportDetails {
+  string node = 1; // The node
+  string transport = 2; // The name of the transport (such as "grpc")
+  string details = 3; // The transport details (opaque to registry)
+}
