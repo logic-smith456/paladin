@@ -9,3 +9,5 @@ spec:
   type: evm
   evm:
     smartContractDeployment: registry
+  configJSON: |
+    {}
