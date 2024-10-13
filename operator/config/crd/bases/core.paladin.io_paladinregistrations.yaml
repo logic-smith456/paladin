@@ -41,17 +41,35 @@ spec:
             description: PaladinRegistrationSpec defines the desired state of PaladinRegistration
             properties:
               node:
-                description: The node to publish the registration for
+                description: The node to publish the registration for - owns its registration
+                  key
                 type: string
-              transport:
-                description: |-
-                  The transports to publish - will wait until these are all available
-                  on the node before publishing.
+              nodeAdminKey:
+                description: The key to use on the node to publish its endpoint information
+                type: string
+              registry:
+                description: Reference to the Registry CR - must be of type "evm"
+                  for the registration to process
+                type: string
+              registryAdminKey:
+                description: The key to use to sign the transactions
+                type: string
+              registryAdminNode:
+                description: The node to use to submit the registration with access
+                  to the admin key
+                type: string
+              transports:
+                description: The transports to publish - we'll wait for them to become
+                  available, in the order specified here
                 items:
                   type: string
                 type: array
             required:
             - node
+            - nodeAdminKey
+            - registry
+            - registryAdminKey
+            - registryAdminNode
             type: object
           status:
             description: PaladinRegistrationStatus defines the observed state of PaladinRegistration
