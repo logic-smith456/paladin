@@ -24,8 +24,8 @@ CREATE TABLE key_verifiers (
     "algorithm"          VARCHAR         NOT NULL,
     "type"               VARCHAR         NOT NULL,
     "verifier"           VARCHAR         NOT NULL,
-    PRIMARY KEY ("identifier", "algorithm", "verifier_typetype"),
-    FOREIGN KEY ("identifier") REFERENCES key_paths ("identifier") ON DELETE CASCADE
+    PRIMARY KEY ("identifier", "algorithm", "type"),
+    FOREIGN KEY ("identifier") REFERENCES key_mappings ("identifier") ON DELETE CASCADE
 );
 
 COMMIT;
