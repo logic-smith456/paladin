@@ -20,6 +20,7 @@ import { useContext, useEffect, useState } from "react";
 import { ITransaction } from "../interfaces";
 import { Transaction } from "./Transaction";
 import { ApplicationContext } from "../Context";
+import { constants } from "../utils";
 
 export const Transactions: React.FC = () => {
 
@@ -31,7 +32,7 @@ export const Transactions: React.FC = () => {
       jsonrpc: '2.0',
       id: Date.now(),
       method: 'bidx_queryIndexedTransactions',
-      params: [{ limit: 100, sort: ['blockNumber DESC', 'transactionIndex DESC'] }]
+      params: [{ limit: constants.TRANSACTION_QUERY_LIMIT, sort: ['blockNumber DESC', 'transactionIndex DESC'] }]
     };
     fetch('/json-rpc', {
       method: 'post',
