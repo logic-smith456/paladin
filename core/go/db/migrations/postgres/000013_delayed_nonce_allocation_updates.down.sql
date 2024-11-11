@@ -1,6 +1,5 @@
 BEGIN;
-DROP TABLE prepared_txn_states;
-DROP TABLE prepared_txns;
-DROP TABLE prepared_txn_distribution_acknowledgments;
-DROP TABLE prepared_txn_distributions;
+
+-- TODO (or at least decide if TODO): down migration is provided to reinstate the signer_nonce column.
+
 COMMIT;
