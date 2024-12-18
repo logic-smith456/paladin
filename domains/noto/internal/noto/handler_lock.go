@@ -261,7 +261,7 @@ func (h *lockHandler) Endorse(ctx context.Context, tx *types.ParsedTransaction, 
 	return nil, i18n.NewError(ctx, msgs.MsgUnrecognizedEndorsement, req.EndorsementRequest.Name)
 }
 
-func (h *lockHandler) baseLedgerTransfer(ctx context.Context, tx *types.ParsedTransaction, req *prototk.PrepareTransactionRequest) (*TransactionWrapper, error) {
+func (h *lockHandler) baseLedgerInvoke(ctx context.Context, tx *types.ParsedTransaction, req *prototk.PrepareTransactionRequest) (*TransactionWrapper, error) {
 	inputParams := tx.Params.(*types.LockParams)
 
 	inputs := make([]string, len(req.InputStates))
@@ -333,7 +333,7 @@ func (h *lockHandler) Prepare(ctx context.Context, tx *types.ParsedTransaction, 
 	var err error
 	var baseTransaction *TransactionWrapper
 
-	baseTransaction, err = h.baseLedgerTransfer(ctx, tx, req)
+	baseTransaction, err = h.baseLedgerInvoke(ctx, tx, req)
 	if err != nil {
 		return nil, err
 	}
