@@ -110,24 +110,20 @@ func (h *approveHandler) decodeStates(states []*pldapi.StateEncoded) []*prototk.
 
 func (h *approveHandler) Endorse(ctx context.Context, tx *types.ParsedTransaction, req *prototk.EndorseTransactionRequest) (*prototk.EndorseTransactionResponse, error) {
 	params := tx.Params.(*types.ApproveParams)
-	coins, err := h.noto.gatherCoins(ctx, h.decodeStates(params.Inputs), h.decodeStates(params.Outputs))
+	coins, _, err := h.noto.gatherCoins(ctx, h.decodeStates(params.Inputs), h.decodeStates(params.Outputs))
 	if err != nil {
-		return nil, err
-	}
-	lockedCoins, err := h.noto.gatherLockedCoins(ctx, h.decodeStates(params.Inputs), h.decodeStates(params.Outputs))
-	if err != nil {
-		return nil, err
-	}
-	if err := h.noto.validateTransferAmounts(ctx, coins); err != nil {
-		return nil, err
-	}
-	if err := h.noto.validateOwners(ctx, tx, req, coins.inCoins, coins.inStates); err != nil {
-		return nil, err
-	}
-	if err := h.noto.validateLockOwners(ctx, tx, req, lockedCoins.outCoins, lockedCoins.outStates); err != nil {
 		return nil, err
 	}
 
+	// Validate the amounts, and sender's ownership of the inputs
+	if err := h.noto.validateTransferAmounts(ctx, coins); err != nil {
+		return nil, err
+	}
+	if err := h.noto.validateOwners(ctx, tx.Transaction.From, req, coins.inCoins, coins.inStates); err != nil {
+		return nil, err
+	}
+
+	// Notary checks the signature from the sender, then submits the transaction
 	transferHash, err := h.noto.encodeTransferMasked(ctx, tx.ContractAddress, params.Inputs, params.Outputs, params.Data)
 	if err != nil {
 		return nil, err
