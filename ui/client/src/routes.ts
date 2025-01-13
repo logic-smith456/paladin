@@ -17,5 +17,6 @@
 export const AppRoutes = {
   Indexer: '/ui/indexer',
   Submissions: '/ui/submissions',
+  Peers: '/ui/peers',
   Registry: '/ui/registry'
 }
