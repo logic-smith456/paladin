@@ -42,6 +42,11 @@ func TestMint(t *testing.T) {
 	ctx := context.Background()
 	fn := types.NotoABI.Functions()["mint"]
 
+	notaryAddress := "0x1000000000000000000000000000000000000000"
+	receiverAddress := "0x2000000000000000000000000000000000000000"
+	senderKey, err := secp256k1.GenerateSecp256k1KeyPair()
+	require.NoError(t, err)
+
 	contractAddress := "0xf6a75f065db3cef95de7aa786eee1d0cb1aeafc3"
 	tx := &prototk.TransactionSpecification{
 		TransactionId: "0x015e1881f2ba769c22d05c841f06949ec6e1bd573f5e1e0328885494212f077d",
@@ -69,11 +74,6 @@ func TestMint(t *testing.T) {
 	assert.Equal(t, "notary@node1", initRes.RequiredVerifiers[0].Lookup)
 	assert.Equal(t, "sender@node1", initRes.RequiredVerifiers[1].Lookup)
 	assert.Equal(t, "receiver@node2", initRes.RequiredVerifiers[2].Lookup)
-
-	notaryAddress := "0x1000000000000000000000000000000000000000"
-	receiverAddress := "0x2000000000000000000000000000000000000000"
-	senderKey, err := secp256k1.GenerateSecp256k1KeyPair()
-	require.NoError(t, err)
 
 	verifiers := []*prototk.ResolvedVerifier{
 		{
@@ -140,6 +140,9 @@ func TestMint(t *testing.T) {
 		ResolvedVerifiers: verifiers,
 		Outputs:           outputStates,
 		Info:              infoStates,
+		EndorsementRequest: &prototk.AttestationRequest{
+			Name: "notary",
+		},
 		Signatures: []*prototk.AttestationResult{
 			{
 				Name:     "sender",
