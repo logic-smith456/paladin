@@ -2,9 +2,12 @@
 pragma solidity ^0.8.20;
 
 /**
- * @title IZetoPrivate
+ * @title IZetoPrivate (Deprecated)
+ * @notice This interface has been deprecated by the new IZetoFungible interface.
+ *
  * @dev This is the ABI of the Zeto domain transaction interface, which is implemented in Go.
  *      This interface is never expected to be implemented in a smart contract.
+ *      Please use IZetoFungible moving forward.
  */
 interface IZetoPrivate {
     struct TransferParam {
