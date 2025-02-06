@@ -75,21 +75,6 @@ var transferABI_withEncryption = &abi.Entry{
 	},
 }
 
-var transferABI_withEncryption_nullifiers = &abi.Entry{
-	Type: abi.Function,
-	Name: "transfer",
-	Inputs: abi.ParameterArray{
-		{Name: "nullifiers", Type: "uint256[]"},
-		{Name: "outputs", Type: "uint256[]"},
-		{Name: "root", Type: "uint256"},
-		{Name: "encryptionNonce", Type: "uint256"},
-		{Name: "ecdhPublicKey", Type: "uint256[2]"},
-		{Name: "encryptedValues", Type: "uint256[]"},
-		{Name: "proof", Type: "tuple", InternalType: "struct Commonlib.Proof", Components: common.ProofComponents},
-		{Name: "data", Type: "bytes"},
-	},
-}
-
 func (h *transferHandler) ValidateParams(ctx context.Context, config *types.DomainInstanceConfig, params string) (interface{}, error) {
 	var transferParams types.TransferParams
 	if err := json.Unmarshal([]byte(params), &transferParams); err != nil {
@@ -262,9 +247,6 @@ func getTransferABI(tokenName string) *abi.Entry {
 	transferFunction := transferABI
 	if common.IsEncryptionToken(tokenName) {
 		transferFunction = transferABI_withEncryption
-		if common.IsNullifiersToken(tokenName) {
-			transferFunction = transferABI_withEncryption_nullifiers
-		}
 	} else if common.IsNullifiersToken(tokenName) {
 		transferFunction = transferABI_nullifiers
 	}
