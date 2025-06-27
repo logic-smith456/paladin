@@ -16,18 +16,12 @@ package metrics
 
 import (
 	"context"
-	"time"
 
 	"github.com/prometheus/client_golang/prometheus"
 )
 
-const componentName = "paladin"
-
-var metricsSubsystemName = "core"
-
 type metricsManager struct {
 	ctx             context.Context
-	timeMap         map[string]time.Time
 	metricsRegistry *prometheus.Registry
 }
 
@@ -36,7 +30,6 @@ func NewMetricsManager(ctx context.Context) Metrics {
 
 	mm := &metricsManager{
 		ctx:             ctx,
-		timeMap:         make(map[string]time.Time),
 		metricsRegistry: registry,
 	}
 
