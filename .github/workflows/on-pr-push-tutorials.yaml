@@ -6,6 +6,13 @@ permissions:
   id-token: write
 
 on:
+  push:
+    paths:
+      - 'scripts/**'
+      - 'example/**'
+      - '.github/workflows/on-pr-push-examples.yaml'
+      - '.github/workflows/test-tutorials.yaml'
+
   pull_request:
     paths:
       - 'scripts/**'
@@ -23,3 +30,4 @@ jobs:
     uses: ./.github/workflows/test-tutorials.yaml
     with:
       build_local_sdk: false # this workflow is meant to test the examples with the published SDK
+      build_local_solidity: false # this workflow is meant to test the examples with the published solidity contracts
