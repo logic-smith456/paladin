@@ -13,6 +13,8 @@ services:
     volumes:
       - besu_data:/var/besu:rw
     command:
+      - --min-gas-price=0
+      - --zero-base-fee=true
       - /var/besu
   besu:
     image: hyperledger/besu:24.10.0
